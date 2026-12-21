@@ -26,6 +26,15 @@ if motyw_swiateczny:
         .stApp h1, .stApp h2, .stApp h3, .stApp label, .stApp p {
             color: #fdfbf7 !important;
         }
+        /* Wyraźny kontrast dla alertów (warning, error, success) */
+        [data-testid="stAlert"] {
+            background-color: rgba(20, 25, 22, 0.85) !important;
+            border: 1px solid #ffd700 !important;
+            border-radius: 10px;
+        }
+        [data-testid="stAlert"] p, [data-testid="stAlert"] strong {
+            color: #ffe885 !important;
+        }
         </style>
         """,
         unsafe_allow_html=True,
