@@ -1,4 +1,3 @@
-%%writefile magazyn.py
 import random
 import pandas as pd
 
