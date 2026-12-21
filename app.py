@@ -2,7 +2,39 @@ import streamlit as st
 from magazyn import generuj_towary, przyjecie, wydanie
 
 st.set_page_config(page_title="Magazyn – Etap 1", page_icon="📦")
-st.title("📦 System Zarządzania Magazynem (Etap 1)")
+
+# Przełącznik motywu świątecznego
+motyw_swiateczny = st.toggle("🎄 Motyw świąteczny", value=False)
+
+if motyw_swiateczny:
+    st.markdown(
+        """
+        <style>
+        /* Głębokie świąteczne tło z zielono-czerwonym gradientem */
+        .stApp {
+            background: linear-gradient(135deg, #0b2e1b 0%, #164a2e 55%, #4a1218 100%);
+            color: #ffffff;
+        }
+        /* Półprzezroczyste karty dla formularza i kontenerów */
+        [data-testid="stForm"], [data-testid="stMetric"] {
+            background-color: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 215, 0, 0.35);
+            border-radius: 12px;
+            padding: 16px;
+        }
+        /* Kolor tekstu etykiet i nagłówków w trybie świątecznym */
+        .stApp h1, .stApp h2, .stApp h3, .stApp label, .stApp p {
+            color: #fdfbf7 !important;
+        }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.snow()
+    st.title("🎅 System Zarządzania Magazynem (Edycja Świąteczna)")
+else:
+    st.title("📦 System Zarządzania Magazynem (Etap 1)")
+
 st.caption("Dane przechowywane wyłącznie w pamięci sesji (bez zapisu do pliku i bazy danych).")
 
 # Inicjalizacja danych tylko raz na sesję użytkownika
